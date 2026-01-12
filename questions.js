@@ -1,0 +1,101 @@
+// FLASHCARD QUESTIONS CONFIGURATION
+// ===================================
+// Add your questions here. Each question needs:
+// - id: A unique number (1, 2, 3, etc.)
+// - image: Path to the image file (put images in the "images" folder)
+// - answer: The correct answer ('a', 'b', 'c', 'd', or 'e')
+//
+// Example:
+// { id: 1, image: 'images/question1.png', answer: 'b' },
+// { id: 2, image: 'images/question2.jpg', answer: 'a' },
+
+const QUESTIONS = [
+    // ============================================
+    // ADD YOUR QUESTIONS BELOW
+    // ============================================
+    
+    { id: 1, image: 'images/q1.png', answer: 'c' },
+    { id: 2, image: 'images/q2.png', answer: 'b' },
+    { id: 3, image: 'images/q3.png', answer: 'd' },
+    { id: 4, image: 'images/q4.png', answer: 'a' },
+    { id: 5, image: 'images/q5.png', answer: 'e' },
+    { id: 6, image: 'images/q6.png', answer: 'b' },
+    { id: 7, image: 'images/q7.png', answer: 'd' },
+    { id: 8, image: 'images/q8.png', answer: 'a' },
+    { id: 9, image: 'images/q9.png', answer: 'c' },
+    { id: 10, image: 'images/q10.png', answer: 'e' },
+    { id: 11, image: 'images/q11.png', answer: 'e' },
+    { id: 12, image: 'images/q12.png', answer: 'd' },
+    { id: 13, image: 'images/q13.png', answer: 'b' },
+    { id: 14, image: 'images/q14.png', answer: 'e' },
+    { id: 15, image: 'images/q15.png', answer: 'a' },
+    { id: 16, image: 'images/q16.png', answer: 'b' },
+    { id: 17, image: 'images/q17.png', answer: 'e' },
+    { id: 18, image: 'images/q18.png', answer: 'c' },
+    { id: 19, image: 'images/q19.png', answer: 'b' },
+    { id: 20, image: 'images/q20.png', answer: 'e' },
+    { id: 21, image: 'images/q21.png', answer: 'd' },
+    { id: 22, image: 'images/q22.png', answer: 'd' },
+    { id: 23, image: 'images/q23.png', answer: 'b' },
+    { id: 24, image: 'images/q24.png', answer: 'c' },
+    { id: 25, image: 'images/q25.png', answer: 'a' },
+    { id: 26, image: 'images/q26.png', answer: 'b' },
+    { id: 27, image: 'images/q27.png', answer: 'e' },
+    { id: 28, image: 'images/q28.png', answer: 'd' },
+    { id: 29, image: 'images/q29.png', answer: 'c' },
+    { id: 30, image: 'images/q30.png', answer: 'd' },
+    { id: 31, image: 'images/q31.png', answer: 'a' },
+    { id: 32, image: 'images/q32.png', answer: 'c' },
+    { id: 33, image: 'images/q33.png', answer: 'b' },
+    { id: 34, image: 'images/q34.png', answer: 'a' },
+    { id: 35, image: 'images/q35.png', answer: 'e' },
+    { id: 36, image: 'images/q36.png', answer: 'c' },
+    { id: 37, image: 'images/q37.png', answer: 'a' },
+    { id: 38, image: 'images/q38.png', answer: 'd' },
+    { id: 39, image: 'images/q39.png', answer: 'e' },
+    { id: 40, image: 'images/q40.png', answer: 'e' },
+    { id: 41, image: 'images/q41.png', answer: 'b' },
+    { id: 42, image: 'images/q42.png', answer: 'a' },
+    { id: 43, image: 'images/q43.png', answer: 'e' },
+    { id: 44, image: 'images/q44.png', answer: 'e' },
+    { id: 45, image: 'images/q45.png', answer: 'd' },
+    { id: 46, image: 'images/q46.png', answer: 'b' },
+    { id: 47, image: 'images/q47.png', answer: 'd' },
+    { id: 48, image: 'images/q48.png', answer: 'c' },
+    { id: 49, image: 'images/q49.png', answer: 'b' },
+    { id: 50, image: 'images/q50.png', answer: 'a' },
+    { id: 51, image: 'images/q51.png', answer: 'b' },
+    { id: 52, image: 'images/q52.png', answer: 'c' },
+    { id: 53, image: 'images/q53.png', answer: 'a' },
+    { id: 54, image: 'images/q54.png', answer: 'e' },
+    { id: 55, image: 'images/q55.png', answer: 'd' },
+    { id: 56, image: 'images/q56.png', answer: 'b' },
+    { id: 57, image: 'images/q57.png', answer: 'a' },
+    { id: 58, image: 'images/q58.png', answer: 'c' },
+    { id: 59, image: 'images/q59.png', answer: 'b' },
+    { id: 60, image: 'images/q60.png', answer: 'd' },
+    { id: 61, image: 'images/q61.png', answer: 'd' },
+    { id: 62, image: 'images/q62.png', answer: 'd' },
+    { id: 63, image: 'images/q63.png', answer: 'a' },
+    { id: 64, image: 'images/q64.png', answer: 'b' },
+    { id: 65, image: 'images/q65.png', answer: 'e' },
+    { id: 66, image: 'images/q66.png', answer: 'b' },
+    { id: 67, image: 'images/q67.png', answer: 'c' },
+    { id: 68, image: 'images/q68.png', answer: 'a' },
+    { id: 69, image: 'images/q69.png', answer: 'e' },
+    { id: 70, image: 'images/q70.png', answer: 'd' },
+    { id: 71, image: 'images/q71.png', answer: 'e' },
+    { id: 72, image: 'images/q72.png', answer: 'c' },
+    { id: 73, image: 'images/q73.png', answer: 'b' },
+    { id: 74, image: 'images/q74.png', answer: 'd' },
+    { id: 75, image: 'images/q75.png', answer: 'a' },
+    { id: 76, image: 'images/q76.png', answer: 'c' },
+    { id: 77, image: 'images/q77.png', answer: 'd' },
+    { id: 78, image: 'images/q78.png', answer: 'c' },
+    { id: 79, image: 'images/q79.png', answer: 'e' },
+    { id: 80, image: 'images/q80.png', answer: 'a' },
+    
+    // ============================================
+    // ADD MORE QUESTIONS ABOVE AS NEEDED
+    // ============================================
+];

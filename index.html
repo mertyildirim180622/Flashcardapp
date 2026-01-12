@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Correct</span>
+                <span id="correct-count" class="stat-value correct">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Wrong</span>
+                <span id="wrong-count" class="stat-value wrong">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Accuracy</span>
+                <span id="accuracy" class="stat-value">0%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Streak</span>
+                <span id="streak" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div id="flashcard" class="flashcard">
+                <img id="question-image" src="" alt="Question">
+            </div>
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="button-container">
+            <button class="answer-btn" data-answer="a">A</button>
+            <button class="answer-btn" data-answer="b">B</button>
+            <button class="answer-btn" data-answer="c">C</button>
+            <button class="answer-btn" data-answer="d">D</button>
+            <button class="answer-btn" data-answer="e">E</button>
+        </div>
+
+        <div class="controls">
+            <button id="reset-btn" class="control-btn">Reset Progress</button>
+            <button id="stats-btn" class="control-btn">View Stats</button>
+            <button id="range-btn" class="control-btn">Select Questions</button>
+        </div>
+    </div>
+
+    <div id="range-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="range-modal">&times;</span>
+            <h2>Select Question Ranges</h2>
+            <div class="range-controls">
+                <button id="select-all" class="range-action-btn">Select All</button>
+                <button id="select-none" class="range-action-btn">Select None</button>
+            </div>
+            <div id="range-list" class="range-list">
+                <label class="range-item"><input type="checkbox" data-range="1-10" checked> Questions 1-10</label>
+                <label class="range-item"><input type="checkbox" data-range="11-20" checked> Questions 11-20</label>
+                <label class="range-item"><input type="checkbox" data-range="21-30" checked> Questions 21-30</label>
+                <label class="range-item"><input type="checkbox" data-range="31-40" checked> Questions 31-40</label>
+                <label class="range-item"><input type="checkbox" data-range="41-50" checked> Questions 41-50</label>
+                <label class="range-item"><input type="checkbox" data-range="51-60" checked> Questions 51-60</label>
+                <label class="range-item"><input type="checkbox" data-range="61-70" checked> Questions 61-70</label>
+                <label class="range-item"><input type="checkbox" data-range="71-80" checked> Questions 71-80</label>
+            </div>
+            <button id="apply-ranges" class="apply-btn">Apply Selection</button>
+        </div>
+    </div>
+
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="stats-modal">&times;</span>
+            <h2>Question Statistics</h2>
+            <div id="stats-list"></div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
