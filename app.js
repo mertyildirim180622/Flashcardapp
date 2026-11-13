@@ -17,6 +17,7 @@ class FlashcardApp {
         this.currentQuestion = null;
         this.isAnswering = false;
         this.nextTimer = null;
+        this.imageReady = false;
 
         this.init();
     }
@@ -53,8 +54,9 @@ class FlashcardApp {
     initializeWeights() {
         // Initialize weights for new questions (higher weight = more likely to appear)
         this.allQuestions.forEach(q => {
-            if (!(q.id in this.weights)) {
-                this.weights[q.id] = 10; // Default weight
+            const w = this.weights[q.id];
+            if (typeof w !== 'number' || !Number.isFinite(w)) {
+                this.weights[q.id] = 10; // Default weight (also repairs bad saved data)
             }
         });
     }
@@ -62,7 +64,10 @@ class FlashcardApp {
     bindEvents() {
         // Answer buttons
         document.querySelectorAll('.answer-btn').forEach(btn => {
-            btn.addEventListener('click', () => this.handleAnswer(btn.dataset.answer));
+            btn.addEventListener('click', () => {
+                btn.blur();
+                this.handleAnswer(btn.dataset.answer);
+            });
         });
 
         // Keyboard support (ignore shortcuts like Ctrl+C, key repeat, and open modals)
@@ -167,14 +172,32 @@ class FlashcardApp {
         this.currentQuestion = question;
 
         const img = document.getElementById('question-image');
-        img.src = this.currentQuestion.image;
-        img.alt = this.questionLabel(this.currentQuestion);
-        document.getElementById('question-label').textContent = this.questionLabel(this.currentQuestion);
+        const card = document.getElementById('flashcard');
+        const q = this.currentQuestion;
+        // Don't accept answers until the new image is actually on screen
+        this.imageReady = false;
+        card.classList.add('loading');
+        img.onload = () => {
+            if (this.currentQuestion !== q) return;
+            this.imageReady = true;
+            card.classList.remove('loading');
+        };
+        img.onerror = () => {
+            if (this.currentQuestion !== q) return;
+            card.classList.remove('loading');
+            document.getElementById('question-label').textContent = `${this.questionLabel(q)} — görsel yüklenemedi`;
+        };
+        img.src = q.image;
+        img.alt = this.questionLabel(q);
+        if (img.complete && img.naturalWidth) img.onload();
+        document.getElementById('question-label').textContent = this.questionLabel(q);
 
-        // Reset button states
-        document.querySelectorAll('.answer-btn').forEach(btn => {
+        // Reset button states; questions with fewer than 5 options disable the extra buttons
+        const choices = q.choices || 5;
+        document.querySelectorAll('.answer-btn').forEach((btn, i) => {
             btn.classList.remove('correct', 'wrong');
-            btn.disabled = false;
+            btn.disabled = i >= choices;
+            btn.classList.toggle('unused', i >= choices);
         });
 
         // Hide feedback
@@ -182,7 +205,8 @@ class FlashcardApp {
     }
 
     handleAnswer(answer) {
-        if (this.isAnswering || !this.currentQuestion) return;
+        if (this.isAnswering || !this.currentQuestion || !this.imageReady) return;
+        if ('abcde'.indexOf(answer) >= (this.currentQuestion.choices || 5)) return;
 
         this.isAnswering = true;
         const isCorrect = answer === this.currentQuestion.answer;

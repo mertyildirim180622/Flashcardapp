@@ -2,7 +2,7 @@
 // Bölüm sonu soruları (yalnızca çoktan seçmeli sorusu olan bölümler: 1, 2, 3, 4, 6, 8, 9, 11, 12)
 //
 // Each question: id (1..N, order in the app), unit (book chapter), num (question number in that chapter),
-// image (path), answer ('a'-'e'). UNITS holds the chapter titles shown in the filter.
+// image (path), answer ('a'-'e'), optional choices (number of options, default 5). UNITS holds the chapter titles shown in the filter.
 
 const UNITS = {
     1: 'İletişim Üzerine',
@@ -88,7 +88,7 @@ const QUESTIONS = [
     { id: 62, unit: 9, num: 2, image: 'images/turkdili1/u09_q02.png', answer: 'c' },
     { id: 63, unit: 9, num: 3, image: 'images/turkdili1/u09_q03.png', answer: 'e' },
     { id: 64, unit: 9, num: 4, image: 'images/turkdili1/u09_q04.png', answer: 'a' },
-    { id: 65, unit: 9, num: 5, image: 'images/turkdili1/u09_q05.png', answer: 'b' },
+    { id: 65, unit: 9, num: 5, image: 'images/turkdili1/u09_q05.png', answer: 'b', choices: 4 }, // kitapta yalnızca a-d şıkları var
     // Ünite 11 — Türkçede Biçim Bilgisi
     { id: 66, unit: 11, num: 1, image: 'images/turkdili1/u11_q01.png', answer: 'b' },
     { id: 67, unit: 11, num: 2, image: 'images/turkdili1/u11_q02.png', answer: 'a' },
