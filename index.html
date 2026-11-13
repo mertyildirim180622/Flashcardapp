@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Dili I – Flashcard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Doğru</span>
+                <span id="correct-count" class="stat-value correct">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Yanlış</span>
+                <span id="wrong-count" class="stat-value wrong">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Başarı</span>
+                <span id="accuracy" class="stat-value">0%</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Seri</span>
+                <span id="streak" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div id="question-label" class="question-label"></div>
+            <div id="flashcard" class="flashcard">
+                <img id="question-image" alt="Soru">
+            </div>
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="button-container">
+            <button class="answer-btn" data-answer="a">A</button>
+            <button class="answer-btn" data-answer="b">B</button>
+            <button class="answer-btn" data-answer="c">C</button>
+            <button class="answer-btn" data-answer="d">D</button>
+            <button class="answer-btn" data-answer="e">E</button>
+        </div>
+        <div class="keyboard-hint">Klavyeden A–E tuşlarıyla da cevaplayabilirsin</div>
+
+        <div class="controls">
+            <button id="reset-btn" class="control-btn">İlerlemeyi Sıfırla</button>
+            <button id="stats-btn" class="control-btn">İstatistikler</button>
+            <button id="range-btn" class="control-btn">Soru Seç</button>
+        </div>
+    </div>
+
+    <div id="range-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="range-modal">&times;</span>
+            <h2>Soru Seçimi</h2>
+            <div class="mode-toggle">
+                <button class="mode-btn" data-mode="unit">Üniteye göre</button>
+                <button class="mode-btn" data-mode="range">10'arlı gruplar</button>
+            </div>
+            <div class="range-controls">
+                <button id="select-all" class="range-action-btn">Tümünü Seç</button>
+                <button id="select-none" class="range-action-btn">Hiçbirini Seçme</button>
+            </div>
+            <div id="range-list" class="range-list"></div>
+            <button id="apply-ranges" class="apply-btn">Uygula</button>
+        </div>
+    </div>
+
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-modal="stats-modal">&times;</span>
+            <h2>Nerede Durumdasın?</h2>
+            <div class="stats-progress">
+                <div class="stats-progress-bar"><div id="stats-progress-fill" class="stats-progress-fill"></div></div>
+                <div id="stats-progress-text" class="stats-progress-text"></div>
+            </div>
+            <div id="stats-summary" class="stats-summary"></div>
+            <div class="mode-toggle">
+                <button class="mode-btn stats-view-btn" data-view="weak">En az bildiklerin</button>
+                <button class="mode-btn stats-view-btn" data-view="strong">En iyi bildiklerin</button>
+            </div>
+            <div class="stats-hint">Bir soruya tıklayarak hemen onu çözebilirsin</div>
+            <div id="stats-list"></div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
